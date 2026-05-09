@@ -16,7 +16,7 @@
   align-items: end;
 }
 
-h1.title {
+.hero .title {
   font-family: var(--font-sans);
   font-weight: var(--weight-medium);
   font-size: clamp(44px, 6.4vw, 76px);
@@ -34,10 +34,6 @@ h1.title .mark {
   margin: 0 -3px;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
-}
-
-h1.title .quiet {
-  color: var(--color-fg-mute);
 }
 
 .dek {
@@ -84,8 +80,8 @@ h1.title .quiet {
 .pitch .head {
   display: flex;
   justify-content: space-between;
-  color: var(--color-fg-mute);
-  border-bottom: 1px solid #2e2c28;
+  color: var(--color-fg-invert-mute);
+  border-bottom: 1px solid var(--color-rule-invert);
   padding-bottom: 10px;
   margin-bottom: 12px;
   font-size: 11px;
@@ -97,7 +93,7 @@ h1.title .quiet {
 
 .pitch p {
   margin: 0 0 10px;
-  color: #d7d2c2;
+  color: var(--color-fg-invert-mute);
 }
 
 .pitch .row {
@@ -110,10 +106,10 @@ h1.title .quiet {
 }
 
 .pitch .foot {
-  border-top: 1px solid #2e2c28;
+  border-top: 1px solid var(--color-rule-invert);
   margin-top: 8px;
   padding-top: 10px;
-  color: var(--color-fg-mute);
+  color: var(--color-fg-invert-mute);
   font-size: 10.5px;
   display: flex;
   justify-content: space-between;
