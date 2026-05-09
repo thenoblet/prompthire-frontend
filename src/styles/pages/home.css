@@ -1,0 +1,132 @@
+/*
+ * Home page styles.
+ *
+ * Initial blocks (Task 8): Hero + Pitch readme card.
+ * Later tasks (11–13) will append: section header (.sec), generator (.gen),
+ * output states (.empty, .err, .qlist), etc.
+ */
+
+/* ── Hero ─────────────────────────────────────── */
+.hero {
+  border-top: 1px solid var(--color-fg);
+  padding: 36px 0 18px;
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 56px;
+  align-items: end;
+}
+
+h1.title {
+  font-family: var(--font-sans);
+  font-weight: var(--weight-medium);
+  font-size: clamp(44px, 6.4vw, 76px);
+  line-height: 1;
+  letter-spacing: var(--tracking-tighter);
+  margin: 0 0 22px;
+  color: var(--color-fg);
+  max-width: 14ch;
+}
+
+h1.title .mark {
+  background: var(--color-accent);
+  color: #fff;
+  padding: 0 10px 4px;
+  margin: 0 -3px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+h1.title .quiet {
+  color: var(--color-fg-mute);
+}
+
+.dek {
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--color-fg-2);
+  max-width: 46ch;
+  margin: 0 0 24px;
+}
+
+.hero-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--color-rule-base);
+}
+
+.hero-meta div {
+  padding: 14px 18px 14px 0;
+  border-bottom: 1px solid var(--color-rule-base);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--color-fg-2);
+}
+
+.hero-meta div b {
+  display: block;
+  color: var(--color-fg-mute);
+  font-weight: 400;
+  font-size: 11px;
+  margin-bottom: 4px;
+}
+
+/* Right column: tiny terminal-ish description card */
+.pitch {
+  border: 1px solid var(--color-fg);
+  background: var(--color-fg);
+  color: var(--color-bg);
+  padding: 22px 22px 18px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+.pitch .head {
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-fg-mute);
+  border-bottom: 1px solid #2e2c28;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  font-size: 11px;
+}
+
+.pitch .head .t {
+  color: var(--color-bg);
+}
+
+.pitch p {
+  margin: 0 0 10px;
+  color: #d7d2c2;
+}
+
+.pitch .row {
+  display: flex;
+  gap: 8px;
+}
+
+.pitch .row .arr {
+  color: var(--color-accent);
+}
+
+.pitch .foot {
+  border-top: 1px solid #2e2c28;
+  margin-top: 8px;
+  padding-top: 10px;
+  color: var(--color-fg-mute);
+  font-size: 10.5px;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Responsive: collapse hero grid; hide terminal pitch on small screens. */
+@media (max-width: 720px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+  .pitch {
+    display: none;
+  }
+}
