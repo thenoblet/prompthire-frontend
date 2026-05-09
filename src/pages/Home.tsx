@@ -57,7 +57,7 @@ export default function Home() {
       <Crumb
         segments={['home']}
         current="generator"
-        stamp="May 9, 2026 · model: claude-haiku-4-5"
+        stamp="May 9, 2026"
       />
       <Hero />
       <Generator onSubmit={run} loading={state.kind === 'loading'} />
