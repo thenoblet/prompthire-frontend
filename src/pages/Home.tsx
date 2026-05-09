@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import Container from '@/components/ui/Container';
 import Crumb from '@/components/ui/Crumb';
 import Hero from '@/sections/Hero';
 import Generator from '@/sections/Generator';
@@ -52,7 +53,7 @@ export default function Home() {
   }, []);
 
   return (
-    <>
+    <Container>
       <Crumb
         segments={['home']}
         current="generator"
@@ -61,6 +62,6 @@ export default function Home() {
       <Hero />
       <Generator onSubmit={run} loading={state.kind === 'loading'} />
       <Output state={state} onRetry={onRetry} onRegen={onRegen} onCopy={onCopy} />
-    </>
+    </Container>
   );
 }
