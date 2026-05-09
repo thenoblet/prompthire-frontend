@@ -1,74 +1,222 @@
 /*
- * Footer — site-wide footer with brand column on the left and
- * product/about link columns on the right, plus a bottom stamp.
- *
- * Translated from legacy/PromptHire.html.
+ * Footer — site-wide. Adopts the aptiveon footer pattern:
+ * dark inverted surface, brand lockup + 3 link columns, big outlined
+ * wordmark with hover-fill, and a bottom stamp. Adapted for PromptHire's
+ * chevron glyph and copy.
  */
 
-footer {
-  border-top: 1px solid var(--color-rule);
-  margin-top: var(--space-20); /* 80px */
+.foot {
+  margin-top: var(--space-20);
+  border-top: 1px solid var(--color-fg);
+  background: var(--color-bg-invert);
+  color: var(--color-fg-invert);
 }
 
-.foot-inner {
-  max-width: var(--container-wrap);
+.foot-mark {
+  max-width: var(--container-shell);
   margin: 0 auto;
-  padding: var(--space-7) var(--space-7) var(--space-8); /* 28px 28px 32px */
-  display: flex;
-  gap: var(--space-8); /* 32px */
-  align-items: flex-start;
-  flex-wrap: wrap;
+  padding: var(--space-8) var(--space-7) var(--space-4);
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr 1fr;
+  gap: var(--space-8);
+  font-size: var(--text-md);
 }
 
-.foot-inner .left {
-  flex: 1;
-  min-width: 15rem; /* 240px */
-}
-.foot-inner .left .desc {
-  color: var(--color-fg-mute);
-  font-size: var(--text-md); /* 13px */
-  max-width: 38ch;
-  margin-top: 0.625rem; /* 10px */
-}
-
-.foot-inner .right {
-  display: flex;
-  gap: var(--space-8); /* 32px */
-  font-family: var(--font-mono);
-  font-size: var(--text-sm); /* 12px */
-}
-
-.foot-inner .right .col h5 {
+.foot-mark h4 {
   font-family: var(--font-mono);
   font-weight: var(--weight-regular);
-  font-size: var(--text-xs); /* 11px */
+  font-size: var(--text-xs);
   color: var(--color-fg-mute);
-  margin: 0 0 0.625rem; /* 0 0 10px */
-  text-transform: none;
+  margin: 0 0 var(--space-3);
+  letter-spacing: var(--tracking-wider);
 }
-.foot-inner .right ul {
+
+.foot-mark ul {
   list-style: none;
   padding: 0;
   margin: 0;
 }
-.foot-inner .right li {
-  margin: 0 0 0.375rem; /* 6px */
+.foot-mark ul li {
+  margin: 0;
 }
-.foot-inner .right a {
-  color: var(--color-fg-2);
+.foot-mark ul a {
+  display: inline-block;
+  color: var(--color-fg-invert-mute);
+  font-size: var(--text-md);
+  padding: var(--space-1) 0;
 }
-.foot-inner .right a:hover {
-  color: var(--color-link-hover);
+.foot-mark ul a:hover {
+  color: var(--color-accent);
+}
+
+.foot-mark .lockup {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+}
+
+/*
+ * Chevron glyph — same geometry as the navbar wordmark, but with the
+ * carve color swapped to the dark surface so the chevron reads correctly
+ * on the inverted footer background.
+ */
+.foot-mark .lockup .glyph {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+.foot-mark .lockup .glyph::before,
+.foot-mark .lockup .glyph::after {
+  background: var(--color-bg-invert);
+}
+
+.foot-mark .lockup .name {
+  font-family: var(--font-sans);
+  font-weight: var(--weight-semi);
+  font-size: var(--text-xl);
+  color: var(--color-fg-invert);
+  margin-bottom: var(--space-1);
+}
+.foot-mark .lockup .desc {
+  color: var(--color-fg-mute);
+  font-size: var(--text-md);
+  max-width: 36ch;
+  line-height: 1.55;
+}
+
+/*
+ * Footer wordmark — ink-on-ink with a subtle outline stroke (embossed look).
+ * Each letter is its own span so we can light up the stroke on hover, with
+ * the orange filling in from the bottom up.
+ */
+.foot-wordmark {
+  max-width: var(--container-shell);
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-7) var(--space-7);
+  border-top: 1px solid var(--color-rule-invert);
+  font-family: var(--font-sans);
+  font-weight: var(--weight-semi);
+  font-size: clamp(2.75rem, 11vw, 7rem);
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+  color: var(--color-bg-invert);
+}
+
+.foot-wordmark .ltr {
+  position: relative;
+  display: inline-block;
+  -webkit-text-stroke: 1px #3a372f;
+}
+
+.foot-wordmark .ltr::before {
+  content: attr(data-char);
+  position: absolute;
+  inset: 0;
+  color: var(--color-bg-invert);
+  -webkit-text-stroke: 1px var(--color-accent);
+  /* Clipped to the top edge initially, so the orange version is hidden. */
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 700ms var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.foot-wordmark .ltr:hover::before,
+.foot-wordmark .ltr:focus-visible::before {
+  /* Reveals the orange-stroked layer growing from the bottom up to the top. */
+  clip-path: inset(0 0 0 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .foot-wordmark .ltr::before {
+    transition-duration: 0ms;
+  }
+}
+
+/*
+ * Touch fallback — phones / tablets without hover. When the wordmark
+ * scrolls into view (Footer adds `.in` via useReveal), each letter fills
+ * from the bottom up, staggered, for the same effect as desktop hover.
+ */
+@media (hover: none) {
+  .foot-wordmark.in .ltr::before {
+    clip-path: inset(0 0 0 0);
+  }
+  .foot-wordmark.in .ltr:nth-child(1)::before {
+    transition-delay: 100ms;
+  }
+  .foot-wordmark.in .ltr:nth-child(2)::before {
+    transition-delay: 180ms;
+  }
+  .foot-wordmark.in .ltr:nth-child(3)::before {
+    transition-delay: 260ms;
+  }
+  .foot-wordmark.in .ltr:nth-child(4)::before {
+    transition-delay: 340ms;
+  }
+  .foot-wordmark.in .ltr:nth-child(5)::before {
+    transition-delay: 420ms;
+  }
+  .foot-wordmark.in .ltr:nth-child(6)::before {
+    transition-delay: 500ms;
+  }
+  .foot-wordmark.in .ltr:nth-child(7)::before {
+    transition-delay: 580ms;
+  }
+  .foot-wordmark.in .ltr:nth-child(8)::before {
+    transition-delay: 660ms;
+  }
+  .foot-wordmark.in .ltr:nth-child(9)::before {
+    transition-delay: 740ms;
+  }
+  .foot-wordmark.in .ltr:nth-child(10)::before {
+    transition-delay: 820ms;
+  }
+  .foot-wordmark.in .ltr:nth-child(11)::before {
+    transition-delay: 900ms;
+  }
 }
 
 .foot-stamp {
-  max-width: var(--container-wrap);
+  max-width: var(--container-shell);
   margin: 0 auto;
-  padding: 0.875rem var(--space-7) var(--space-6); /* 14px 28px 24px */
-  border-top: 1px solid var(--color-rule);
+  padding: var(--space-4) var(--space-7) var(--space-7);
   display: flex;
   justify-content: space-between;
   font-family: var(--font-mono);
-  font-size: var(--text-xs); /* 11px */
+  font-size: var(--text-xs);
   color: var(--color-fg-mute);
+  border-top: 1px solid var(--color-rule-invert);
+}
+
+@media (max-width: 56rem) {
+  .foot-mark {
+    grid-template-columns: 1.2fr 1fr 1fr;
+  }
+  .foot-mark > div:last-child {
+    grid-column: 2 / -1;
+  }
+  .foot-stamp {
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+}
+
+@media (max-width: 36rem) {
+  .foot {
+    padding: var(--space-9) var(--space-6) var(--space-5);
+  }
+  .foot-mark {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    padding: var(--space-6) 0 var(--space-6);
+  }
+  .foot-wordmark {
+    padding: var(--space-5) 0 var(--space-5);
+  }
+  .foot-stamp {
+    padding: var(--space-4) 0 0;
+  }
+  .foot-mark > div:last-child {
+    grid-column: auto;
+  }
 }
