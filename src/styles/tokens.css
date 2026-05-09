@@ -34,6 +34,8 @@
   --color-cobalt: #1f3a8a;
   --color-cobalt-2: #2d4fb0;
   --color-moss: #4f6a2e;
+  --color-rust: #9a2a1a;
+  --color-rust-bg: #fbeee9;
 
   /* ── Type families ─────────────────────────────────────────── */
   --font-sans:
@@ -229,6 +231,8 @@
   --color-link: var(--color-cobalt);
   --color-link-hover: var(--color-orange-ink);
   --color-success: var(--color-moss);
+  --color-error: var(--color-rust);
+  --color-error-bg: var(--color-rust-bg);
 
   /* Inverted surface (used on dark sections — stats, cta, prod-banner) */
   --color-bg-invert: var(--color-ink);
