@@ -1,0 +1,69 @@
+/*
+ * Navbar — the sticky topbar (wordmark + status meta).
+ *
+ * Legacy reference (legacy/PromptHire.html, .nav / .nav-inner / .nav-meta):
+ *   .nav           sticky, top:0, z:20, paper bg, 1px rule bottom border.
+ *   .nav-inner     max-width: var(--maxw); margin:0 auto; padding:0 28px;
+ *                  height: 60px; flex; gap: 24px.
+ *   .nav-meta      margin-left:auto; flex; gap: 22px;
+ *                  font: 12px var(--mono); color: var(--mute).
+ *   .nav-meta .dot 7×7 var(--moss); margin-right:6px; translateY(-1px);
+ *                  pulse animation.
+ *   .gh            ink-2 → orange-ink on hover.
+ *   @media <720px  hides the .build chip.
+ *
+ * Notes on token mapping:
+ *  • Legacy 60px topbar height ≠ token --topbar-height (64px). Holding the
+ *    legacy 60px keeps the nav pixel-faithful; revisit if/when the token
+ *    is reset across the app.
+ *  • Legacy gap of 22px in .nav-meta sits between --space-5 (20) and
+ *    --space-6 (24). Kept as a literal 22px to match the source exactly.
+ *  • Legacy dot uses moss / pulse; we map to --color-success and the
+ *    livedot keyframe declared in tokens (var(--animate-livedot)).
+ */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-nav);
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-rule-base);
+}
+.nav-inner {
+  max-width: var(--container-wrap);
+  margin: 0 auto;
+  padding: 0 var(--space-7);
+  height: 60px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+.nav-meta {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--color-fg-mute);
+}
+.nav-meta .dot {
+  width: 7px;
+  height: 7px;
+  background: var(--color-success);
+  display: inline-block;
+  margin-right: 6px;
+  transform: translateY(-1px);
+  animation: var(--animate-livedot);
+}
+.nav-meta a.gh {
+  color: var(--color-fg-2);
+}
+.nav-meta a.gh:hover {
+  color: var(--color-accent-ink);
+}
+
+@media (max-width: 720px) {
+  .nav-meta .build {
+    display: none;
+  }
+}

@@ -11,5 +11,7 @@
 @import './tokens.css';
 @import './base.css';
 
+@import './components/wordmark.css';
+@import './components/navbar.css';
 @import './components/button.css';
 @import './components/crumb.css';
