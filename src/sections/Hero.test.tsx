@@ -15,13 +15,11 @@ describe('Hero', () => {
     expect(screen.getByText(/Type a job title/)).toBeInTheDocument();
   });
 
-  it('renders the four hero-meta rows', () => {
+  it('renders the two hero-meta rows', () => {
     const { container } = render(<Hero />);
-    expect(container.querySelectorAll('.hero-meta > div')).toHaveLength(4);
+    expect(container.querySelectorAll('.hero-meta > div')).toHaveLength(2);
     expect(screen.getByText('built for')).toBeInTheDocument();
     expect(screen.getByText('output')).toBeInTheDocument();
-    expect(screen.getByText('model')).toBeInTheDocument();
-    expect(screen.getByText('cost')).toBeInTheDocument();
   });
 
   it('marks the decorative pitch aside as aria-hidden', () => {
