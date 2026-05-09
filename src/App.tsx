@@ -1,3 +1,10 @@
+import Layout from '@/components/layout/Layout';
+import Home from '@/pages/Home';
+
 export default function App() {
-  return <div className="p-8 font-sans text-ink">PromptHire — scaffolding…</div>;
+  return (
+    <Layout>
+      <Home />
+    </Layout>
+  );
 }
