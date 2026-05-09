@@ -1,0 +1,45 @@
+/*
+ * Button — generic interactive primitive used across the site.
+ *
+ * .btn          → default outlined treatment (paper background, ink text)
+ * .btn-primary  → solid orange accent (CTAs, submits)
+ * .btn-ghost    → minimal, no border (tertiary actions)
+ *
+ * All visual values come from design tokens in tokens.css.
+ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  border: 1px solid var(--color-rule-base);
+  background: transparent;
+  color: var(--color-fg);
+  cursor: pointer;
+  transition:
+    background var(--duration-fast) ease,
+    border-color var(--duration-fast) ease;
+}
+.btn:hover {
+  background: var(--color-bg-2);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--color-accent);
+  color: #fff;
+  border-color: var(--color-accent);
+}
+.btn-primary:hover {
+  background: var(--color-accent-ink);
+  border-color: var(--color-accent-ink);
+}
+
+.btn-ghost {
+  border-color: transparent;
+}
