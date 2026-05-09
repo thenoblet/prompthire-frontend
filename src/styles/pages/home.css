@@ -27,7 +27,7 @@
   max-width: 14ch;
 }
 
-h1.title .mark {
+.hero .title .mark {
   background: var(--color-accent);
   color: #fff;
   padding: 0 10px 4px;
