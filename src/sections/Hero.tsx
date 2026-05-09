@@ -7,8 +7,8 @@ export default function Hero() {
         </h1>
         <p className="dek">
           Type a job title. Get three thoughtful, role-specific questions you can actually use in a
-          30-minute screen. No question banks, no generic checklists — just a small AI that thinks
-          about what the role really needs.
+          30-minute screen. No question banks, no generic checklists — just an AI built to
+          understand what each role really needs.
         </p>
         <div className="hero-meta">
           <div>
