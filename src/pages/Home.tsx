@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Crumb from '@/components/ui/Crumb';
 import Hero from '@/sections/Hero';
 import Generator from '@/sections/Generator';
@@ -10,6 +10,8 @@ export default function Home() {
   const [state, setState] = useState<OutputState>({ kind: 'empty' });
   const lastRoleRef = useRef<string>('');
   const abortRef = useRef<AbortController | null>(null);
+
+  useEffect(() => () => abortRef.current?.abort(), []);
 
   const run = useCallback(async (role: string) => {
     abortRef.current?.abort();
