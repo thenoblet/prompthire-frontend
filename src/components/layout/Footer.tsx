@@ -61,7 +61,6 @@ export default function Footer() {
       </div>
       <div className="foot-stamp">
         <span>© 2026 PromptHire — built in a weekend.</span>
-        <span>made with claude-haiku-4-5</span>
       </div>
     </footer>
   );

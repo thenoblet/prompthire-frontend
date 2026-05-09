@@ -133,7 +133,7 @@
 }
 .sec-head {
   display: grid;
-  grid-template-columns: 90px 1fr auto;
+  grid-template-columns: auto 1fr auto;
   gap: 24px;
   align-items: baseline;
   padding-bottom: 12px;
@@ -144,6 +144,7 @@
   font-family: var(--font-mono);
   font-size: 12px;
   color: var(--color-accent-ink);
+  white-space: nowrap;
 }
 .sec-title {
   font-family: var(--font-sans);
@@ -587,7 +588,7 @@
     gap: 14px;
   }
   .sec-head {
-    grid-template-columns: 50px 1fr;
+    grid-template-columns: auto 1fr;
   }
   .sec-meta {
     display: none;
