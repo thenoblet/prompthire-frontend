@@ -32,7 +32,7 @@ export async function generateQuestions(
   role: string,
   opts: { signal?: AbortSignal } = {},
 ): Promise<GenerateResult> {
-  const base = (import.meta.env.VITE_API_BASE_URL ?? '') as string;
+  const base = import.meta.env.VITE_API_BASE_URL ?? '';
   const url = `${base}/api/generate`;
 
   let res: Response;
