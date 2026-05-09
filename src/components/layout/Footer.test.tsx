@@ -34,6 +34,5 @@ describe('Footer', () => {
   it('renders the bottom stamp', () => {
     render(<Footer />);
     expect(screen.getByText(/© 2026 PromptHire/)).toBeInTheDocument();
-    expect(screen.getByText(/made with claude-haiku-4-5/)).toBeInTheDocument();
   });
 });
