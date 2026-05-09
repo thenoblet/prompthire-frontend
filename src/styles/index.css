@@ -1,0 +1,12 @@
+/*
+ * Entry stylesheet — imports, in order:
+ *   1. Tailwind core
+ *   2. Design tokens (CSS variables) — single source of truth
+ *   3. Base resets
+ *   4. Component styles (chrome + primitives)
+ *   5. Page-specific styles (only for things utilities cannot express)
+ */
+@import 'tailwindcss';
+
+@import './tokens.css';
+@import './base.css';
