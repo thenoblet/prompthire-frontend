@@ -1,0 +1,74 @@
+/*
+ * Footer — site-wide footer with brand column on the left and
+ * product/about link columns on the right, plus a bottom stamp.
+ *
+ * Translated from legacy/PromptHire.html.
+ */
+
+footer {
+  border-top: 1px solid var(--color-rule);
+  margin-top: var(--space-20); /* 80px */
+}
+
+.foot-inner {
+  max-width: var(--container-wrap);
+  margin: 0 auto;
+  padding: var(--space-7) var(--space-7) var(--space-8); /* 28px 28px 32px */
+  display: flex;
+  gap: var(--space-8); /* 32px */
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.foot-inner .left {
+  flex: 1;
+  min-width: 15rem; /* 240px */
+}
+.foot-inner .left .desc {
+  color: var(--color-fg-mute);
+  font-size: var(--text-md); /* 13px */
+  max-width: 38ch;
+  margin-top: 0.625rem; /* 10px */
+}
+
+.foot-inner .right {
+  display: flex;
+  gap: var(--space-8); /* 32px */
+  font-family: var(--font-mono);
+  font-size: var(--text-sm); /* 12px */
+}
+
+.foot-inner .right .col h5 {
+  font-family: var(--font-mono);
+  font-weight: var(--weight-regular);
+  font-size: var(--text-xs); /* 11px */
+  color: var(--color-fg-mute);
+  margin: 0 0 0.625rem; /* 0 0 10px */
+  text-transform: none;
+}
+.foot-inner .right ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.foot-inner .right li {
+  margin: 0 0 0.375rem; /* 6px */
+}
+.foot-inner .right a {
+  color: var(--color-fg-2);
+}
+.foot-inner .right a:hover {
+  color: var(--color-link-hover);
+}
+
+.foot-stamp {
+  max-width: var(--container-wrap);
+  margin: 0 auto;
+  padding: 0.875rem var(--space-7) var(--space-6); /* 14px 28px 24px */
+  border-top: 1px solid var(--color-rule);
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs); /* 11px */
+  color: var(--color-fg-mute);
+}
