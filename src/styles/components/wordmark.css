@@ -1,0 +1,60 @@
+/*
+ * Wordmark — PromptHire's brand lockup: a chevron ">" carved into an orange
+ * tile, followed by the brand text. Used by the Navbar and Footer.
+ *
+ * Legacy reference (legacy/PromptHire.html, .wordmark + .glyph blocks):
+ *   .wordmark        gap: 10px; font: 600 16px var(--sans);
+ *                    letter-spacing: -0.012em; color: var(--ink);
+ *   .glyph           22×22 var(--orange) tile, position: relative.
+ *   .glyph::before   left:6 top:6 6×1.5 paper, rotate(40deg) — top arm.
+ *   .glyph::after    left:6 bottom:6 6×1.5 paper, rotate(-40deg) — bottom arm.
+ *
+ * The two pseudo-elements together draw the ">" chevron in negative space
+ * against the accent tile. Geometry is intentionally pixel-locked (the marks
+ * are 1.5px thick — sub-pixel — and would shift visibly if scaled).
+ */
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-sans);
+  font-weight: var(--weight-semi);
+  font-size: var(--text-lg);
+  letter-spacing: var(--tracking-normal);
+  color: var(--color-fg);
+}
+.wordmark:hover {
+  color: var(--color-fg);
+}
+
+.wordmark .glyph {
+  width: 22px;
+  height: 22px;
+  background: var(--color-accent);
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.wordmark .glyph::before,
+.wordmark .glyph::after {
+  content: '';
+  position: absolute;
+  background: var(--color-bg);
+}
+/* Chevron ">" carved into the orange tile */
+.wordmark .glyph::before {
+  left: 6px;
+  top: 6px;
+  width: 6px;
+  height: 1.5px;
+  transform-origin: left center;
+  transform: rotate(40deg);
+}
+.wordmark .glyph::after {
+  left: 6px;
+  bottom: 6px;
+  width: 6px;
+  height: 1.5px;
+  transform-origin: left center;
+  transform: rotate(-40deg);
+}
