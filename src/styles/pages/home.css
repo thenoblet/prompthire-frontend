@@ -409,8 +409,173 @@
   background: var(--color-accent);
 }
 
+/* ─────────────────────────────────────────────────────────────────
+ * Generator card  —  the `01 · Input` section's body.
+ *
+ * Visual identity:
+ *   • Strong 1px ink border (no soft rule) so the card reads as the
+ *     primary input on the page.
+ *   • Orange accent stripe along the top edge (60% width via ::before)
+ *     to mark this as the "doing" surface.
+ *   • Single inline `.field` row: input + submit button share one
+ *     border, the button sits flush-right and inverts on hover.
+ *
+ * Token map (from legacy):
+ *   --ink         → --color-fg
+ *   --ink-2       → --color-fg-2
+ *   --paper       → --color-bg
+ *   --paper-2     → --color-bg-2
+ *   --mute        → --color-fg-mute
+ *   --rule        → --color-rule-base
+ *   --orange      → --color-accent
+ *   --orange-ink  → --color-accent-ink
+ * ───────────────────────────────────────────────────────────────── */
+.gen {
+  border: 1px solid var(--color-fg);
+  background: var(--color-bg);
+  position: relative;
+}
+.gen::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 4px;
+  width: 60%;
+  background: var(--color-accent);
+}
+.gen-body {
+  padding: 28px 28px 22px;
+}
+.gen .lbl {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--color-fg-mute);
+  text-transform: none;
+  margin-bottom: 10px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.gen .lbl .id {
+  color: var(--color-accent-ink);
+}
+.gen .field {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  border: 1px solid var(--color-fg);
+  background: var(--color-bg);
+}
+.gen .field input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  padding: 16px 18px;
+  font-size: 19px;
+  letter-spacing: -0.012em;
+  color: var(--color-fg);
+}
+.gen .field input::placeholder {
+  color: var(--color-fg-mute);
+}
+.gen .field button {
+  border: 0;
+  background: var(--color-fg);
+  color: var(--color-bg);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  padding: 0 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border-left: 1px solid var(--color-fg);
+  transition: background 0.15s;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.gen .field button:hover {
+  background: var(--color-accent);
+}
+.gen .field button:disabled {
+  background: var(--color-fg-mute);
+  cursor: not-allowed;
+}
+.gen .field button .arr {
+  transition: transform 0.2s;
+}
+.gen .field button:hover .arr {
+  transform: translateX(3px);
+}
+
+/* Quick-fill chips — example roles below the input. */
+.gen .quick {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.gen .quick .q-lbl {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-fg-mute);
+  margin-right: 4px;
+}
+.gen .quick button {
+  background: transparent;
+  border: 1px solid var(--color-rule-base);
+  padding: 5px 10px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--color-fg-2);
+  border-radius: 2px;
+  transition: all 0.12s;
+  cursor: pointer;
+}
+.gen .quick button:hover {
+  border-color: var(--color-fg);
+  color: var(--color-fg);
+  background: var(--color-bg-2);
+}
+
+/* Footer strip — model attribution + keyboard hint. */
+.gen-foot {
+  border-top: 1px solid var(--color-rule-base);
+  padding: 12px 28px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-fg-mute);
+  display: flex;
+  justify-content: space-between;
+}
+.gen-foot kbd {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  border: 1px solid var(--color-rule-base);
+  padding: 1px 5px;
+  border-radius: 2px;
+  color: var(--color-fg-2);
+  background: var(--color-bg-2);
+}
+
 /* Responsive: collapse output cards/error grid on small screens. */
 @media (max-width: 680px) {
+  .gen .field {
+    flex-direction: column;
+  }
+  .gen .field button {
+    border-left: 0;
+    border-top: 1px solid var(--color-fg);
+    padding: 14px 18px;
+    justify-content: center;
+  }
+  .gen .field input {
+    font-size: 17px;
+    padding: 14px;
+  }
   .q {
     grid-template-columns: 40px 1fr;
     gap: 16px;
