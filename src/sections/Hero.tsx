@@ -17,12 +17,6 @@ export default function Hero() {
           <div>
             <b>output</b>3 questions, ~6 sec average
           </div>
-          <div>
-            <b>model</b>Anthropic claude-haiku-4-5
-          </div>
-          <div>
-            <b>cost</b>free during beta
-          </div>
         </div>
       </div>
 
