@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 
 type Props = {
   onSubmit: (role: string) => void;
@@ -16,25 +16,54 @@ const SUGGESTIONS: ReadonlyArray<{ fill: string; label: string }> = [
   { fill: 'Junior Data Analyst, e-commerce', label: 'Jr. Data Analyst' },
 ];
 
+const EMPTY_INPUT_MESSAGE = 'Please enter a job title to continue.';
+
 /**
  * `01 · Input` — the only input on the page.
  *
- * - Trims the role on submit; ignores empty/whitespace-only input
- *   (and re-focuses the field so the user knows where to type).
+ * - Trims the role on submit; an empty submit shakes the input and shows an
+ *   inline error until the user types or picks a quick-fill chip.
  * - Quick-fill chips populate the input and refocus it.
  * - The submit button is disabled while a generation is in flight.
  */
 export default function Generator({ onSubmit, loading }: Props) {
   const [value, setValue] = useState('');
+  const [error, setError] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+  const errorId = useId();
+
+  useEffect(() => {
+    const el = formRef.current;
+    if (!el) return;
+    const onEnd = () => el.classList.remove('shake');
+    el.addEventListener('animationend', onEnd);
+    return () => el.removeEventListener('animationend', onEnd);
+  }, []);
+
+  const triggerShake = () => {
+    const el = formRef.current;
+    if (!el) return;
+    el.classList.remove('shake');
+    // Force reflow so the animation re-triggers on consecutive empty submits.
+    void el.offsetWidth;
+    el.classList.add('shake');
+  };
+
+  const clearError = () => {
+    if (error) setError(null);
+  };
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     const role = value.trim();
     if (!role) {
+      setError(EMPTY_INPUT_MESSAGE);
+      triggerShake();
       inputRef.current?.focus();
       return;
     }
+    setError(null);
     onSubmit(role);
   };
 
@@ -52,14 +81,19 @@ export default function Generator({ onSubmit, loading }: Props) {
             <span className="id">JOB_TITLE</span>
             <span>— be specific (e.g. &ldquo;Senior Customer Success Manager, SMB&rdquo;)</span>
           </label>
-          <form className="field" onSubmit={submit} autoComplete="off">
+          <form ref={formRef} className="field" onSubmit={submit} autoComplete="off">
             <input
               id="roleInput"
               ref={inputRef}
               type="text"
               value={value}
-              onChange={(e) => setValue(e.target.value)}
+              onChange={(e) => {
+                setValue(e.target.value);
+                clearError();
+              }}
               aria-label="JOB_TITLE"
+              aria-invalid={error ? true : undefined}
+              aria-describedby={error ? errorId : undefined}
               placeholder="Customer Success Manager"
             />
             <button type="submit" disabled={loading} aria-label="Generate questions">
@@ -67,6 +101,16 @@ export default function Generator({ onSubmit, loading }: Props) {
               <span className="arr">→</span>
             </button>
           </form>
+
+          <p
+            id={errorId}
+            className="err-text"
+            role="alert"
+            aria-live="polite"
+            data-visible={error ? true : undefined}
+          >
+            {error ?? ''}
+          </p>
 
           <div className="quick">
             <span className="q-lbl">try:</span>
@@ -77,6 +121,7 @@ export default function Generator({ onSubmit, loading }: Props) {
                 data-fill={s.fill}
                 onClick={() => {
                   setValue(s.fill);
+                  clearError();
                   inputRef.current?.focus();
                 }}
               >
