@@ -11,7 +11,9 @@ describe('Container', () => {
     const el = screen.getByText('hello').parentElement!;
     expect(el).toHaveClass('mx-auto');
     expect(el).toHaveClass('max-w-wrap');
-    expect(el).toHaveClass('px-7');
+    expect(el).toHaveClass('px-4');
+    expect(el).toHaveClass('sm:px-6');
+    expect(el).toHaveClass('md:px-7');
   });
 
   it('accepts an additional className', () => {
