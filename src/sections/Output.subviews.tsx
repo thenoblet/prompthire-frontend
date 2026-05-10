@@ -55,22 +55,113 @@ type ErrorProps = {
   role: string;
   message: string;
   code?: string;
+  status?: number;
+  retryable?: boolean;
+  referenceId?: string;
   onRetry: () => void;
 };
 
-export function ErrorState({ role, message, code, onRetry }: ErrorProps) {
+type ErrorView = { title: string; body: string };
+
+/**
+ * Map an error to friendly user-facing copy.
+ *
+ * HTTP status takes precedence over backend `code` for service-level
+ * failures (429, 502/503/504) — the status is a more reliable signal than
+ * a code that may be misattributed upstream (e.g. a Gemini rate-limit
+ * surfacing as `BAD_SHAPE` after retry exhaustion). For 4xx/500 we trust
+ * the code, since those can describe genuine logic-level problems.
+ */
+function presentError(role: string, message: string, code?: string, status?: number): ErrorView {
+  if (status === 429) {
+    return {
+      title: "You're sending requests too quickly",
+      body: 'Wait a few seconds, then try again.',
+    };
+  }
+  if (status === 502 || status === 503 || status === 504) {
+    return {
+      title: 'The generator is busy or upstream timed out',
+      body: 'This is usually transient. Wait a moment and try again.',
+    };
+  }
+
+  switch (code) {
+    case 'BAD_SHAPE':
+      return {
+        title: 'The model returned a malformed response',
+        body: 'This usually clears on a second attempt. Try again, or refine the role and resubmit.',
+      };
+    case 'RATE_LIMIT':
+    case 'HTTP_429':
+      return {
+        title: 'The generator is rate-limited right now',
+        body: 'Upstream is throttling requests. Wait a few seconds and try again.',
+      };
+    case 'HTTP_400':
+    case 'VALIDATION':
+      return {
+        title: "We couldn't process that role",
+        body: message || 'Try a more specific job title.',
+      };
+    case 'HTTP_500':
+      return {
+        title: 'The generator service hit an internal error',
+        body: 'Please try again in a moment.',
+      };
+  }
+  if (!code && !status) {
+    return {
+      title: "Couldn't reach the generator service",
+      body: message || 'Check your connection and try again.',
+    };
+  }
+  return {
+    title: `Couldn't generate questions for "${role}"`,
+    body: message,
+  };
+}
+
+export function ErrorState({
+  role,
+  message,
+  code,
+  status,
+  retryable,
+  referenceId,
+  onRetry,
+}: ErrorProps) {
+  const { title, body } = presentError(role, message, code, status);
+  const showRetry = retryable !== false;
+  const hasRef = code || referenceId;
+
   return (
     <div className="err">
-      <div className="lbl">ERROR · 500</div>
+      <div className="lbl">{status ? `ERROR · ${status}` : 'ERROR'}</div>
       <div className="body">
-        <h4>Couldn't generate questions for "{role}"</h4>
-        <p>
-          {message} {code ? <code>{code}</code> : null}
-        </p>
+        <h4>{title}</h4>
+        <p>{body}</p>
+        {hasRef && (
+          <p className="ref">
+            {code && (
+              <>
+                code: <code>{code}</code>
+              </>
+            )}
+            {code && referenceId && ' · '}
+            {referenceId && (
+              <>
+                ref: <code>{referenceId}</code>
+              </>
+            )}
+          </p>
+        )}
       </div>
-      <button className="retry" type="button" onClick={onRetry}>
-        Try again →
-      </button>
+      {showRetry && (
+        <button className="retry" type="button" onClick={onRetry}>
+          Try again →
+        </button>
+      )}
     </div>
   );
 }
