@@ -8,10 +8,10 @@ describe('Navbar', () => {
     expect(container.querySelector('.glyph')).toBeInTheDocument();
   });
 
-  it('renders the build chip and github link', () => {
+  it('renders the build chip and github trigger', () => {
     render(<Navbar />);
     expect(screen.getByText(/v0\.3 · public beta/)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /github/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /github/i })).toBeInTheDocument();
   });
 
   it('uses sticky positioning via the .nav class', () => {
