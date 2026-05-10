@@ -16,5 +16,6 @@
 @import './components/footer.css';
 @import './components/button.css';
 @import './components/crumb.css';
+@import './components/modal.css';
 
 @import './pages/home.css';

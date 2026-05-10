@@ -55,10 +55,15 @@
   transform: translateY(-1px);
   animation: var(--animate-livedot);
 }
-.nav-meta a.gh {
+.nav-meta .gh {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font: inherit;
   color: var(--color-fg-2);
+  cursor: pointer;
 }
-.nav-meta a.gh:hover {
+.nav-meta .gh:hover {
   color: var(--color-accent-ink);
 }
 
