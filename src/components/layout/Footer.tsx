@@ -43,14 +43,6 @@ export default function Footer() {
             </li>
           </ul>
         </div>
-        <div>
-          <h4>COMPANY</h4>
-          <ul>
-            <li>
-              <a href="mailto:hi@prompthire.dev">Contact</a>
-            </li>
-          </ul>
-        </div>
       </div>
       <div ref={wordmarkRef} className="foot-wordmark" aria-label="prompthire">
         {Array.from(WORDMARK).map((ch, i) => (

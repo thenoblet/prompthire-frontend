@@ -64,12 +64,41 @@ const parseJsonOrNull = (text: string): unknown => {
   }
 };
 
+/**
+ * Default frontend deadline. Kept slightly above the backend's
+ * REQUEST_BUDGET_SECONDS (45s default) so the backend's 504 reaches the
+ * client instead of the network being cut from this side.
+ */
+const DEFAULT_TIMEOUT_MS = 60_000;
+
+const combineSignals = (
+  ...signals: (AbortSignal | undefined)[]
+): AbortSignal | undefined => {
+  const real = signals.filter((s): s is AbortSignal => s !== undefined);
+  if (real.length === 0) return undefined;
+  if (real.length === 1) return real[0];
+  // Manual combiner — works in any environment without depending on
+  // AbortSignal.any (which jsdom and older Safari may lack).
+  const ctrl = new AbortController();
+  for (const s of real) {
+    if (s.aborted) {
+      ctrl.abort(s.reason);
+      return ctrl.signal;
+    }
+    s.addEventListener('abort', () => ctrl.abort(s.reason), { once: true });
+  }
+  return ctrl.signal;
+};
+
 export async function generateQuestions(
   role: string,
-  opts: { signal?: AbortSignal } = {},
+  opts: { signal?: AbortSignal; timeoutMs?: number } = {},
 ): Promise<GenerateResult> {
   const base = import.meta.env.VITE_API_BASE_URL ?? '';
   const url = `${base}/api/v1/generate`;
+  const timeoutMs = opts.timeoutMs ?? DEFAULT_TIMEOUT_MS;
+  const timeoutSignal = AbortSignal.timeout(timeoutMs);
+  const signal = combineSignals(opts.signal, timeoutSignal);
 
   let res: Response;
   try {
@@ -77,10 +106,19 @@ export async function generateQuestions(
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ role }),
-      signal: opts.signal,
+      signal,
     });
   } catch (e) {
-    if ((e as Error).name === 'AbortError') throw e;
+    const err = e as Error;
+    // Caller-driven abort (resubmit) — propagate so the caller can ignore.
+    if (err.name === 'AbortError' && opts.signal?.aborted) throw e;
+    // Either AbortError or TimeoutError from our timeoutSignal counts as timeout.
+    if (err.name === 'AbortError' || err.name === 'TimeoutError') {
+      throw new GeneratorError(
+        'The request took too long. Please try again.',
+        { code: 'REQUEST_TIMEOUT', retryable: true, severity: 'warning' },
+      );
+    }
     throw new GeneratorError('Network error — could not reach the generator service.');
   }
 

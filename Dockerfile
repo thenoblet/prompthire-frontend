@@ -10,6 +10,12 @@ RUN npm ci
 # Copy source code
 COPY . .
 
+# Build-time configuration. Vite inlines `import.meta.env.VITE_*` into the
+# bundle at `npm run build`, so any value we want in production must be
+# present in the environment BEFORE the build step. The CI workflow passes
+# this through via `build-args:`.
+ARG VITE_API_BASE_URL=""
+ENV VITE_API_BASE_URL=${VITE_API_BASE_URL}
 
 RUN npm run build
 
