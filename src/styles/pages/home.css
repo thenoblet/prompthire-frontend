@@ -511,6 +511,37 @@
   transform: translateX(3px);
 }
 
+/* Inline validation: shake on empty submit + message below the field.
+   The message slot is always rendered to avoid layout jump; it's hidden
+   from the accessibility tree and visually until [data-visible]. */
+.gen .err-text {
+  margin: 10px 0 0;
+  min-height: 1.2em;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-error);
+  opacity: 0;
+  transition: opacity var(--duration-fast) ease;
+}
+.gen .err-text[data-visible] {
+  opacity: 1;
+}
+@keyframes shake-x {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(3px); }
+}
+.gen .field.shake {
+  animation: shake-x var(--duration-base) var(--ease-out-quart);
+}
+@media (prefers-reduced-motion: reduce) {
+  .gen .field.shake {
+    animation: none;
+  }
+}
+
 /* Quick-fill chips — example roles below the input. */
 .gen .quick {
   margin-top: 14px;
