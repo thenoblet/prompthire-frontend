@@ -396,6 +396,17 @@
   padding: 1px 6px;
   color: var(--color-error);
 }
+.err .body .ref {
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-fg-mute);
+}
+.err .body .ref code {
+  font-size: 10.5px;
+  padding: 0 4px;
+  color: var(--color-fg-2);
+}
 .err .retry {
   font-family: var(--font-mono);
   font-size: 12px;

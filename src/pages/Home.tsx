@@ -34,6 +34,9 @@ export default function Home() {
         role,
         message: err.message,
         code: err.code,
+        status: err.status,
+        retryable: err.retryable,
+        referenceId: err.referenceId,
       });
     }
   }, []);

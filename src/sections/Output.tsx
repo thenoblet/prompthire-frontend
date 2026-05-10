@@ -36,6 +36,9 @@ export default function Output({ state, onRetry, onRegen, onCopy }: Props) {
             role={state.role}
             message={state.message}
             code={state.code}
+            status={state.status}
+            retryable={state.retryable}
+            referenceId={state.referenceId}
             onRetry={onRetry}
           />
         )}
