@@ -1,4 +1,4 @@
-# PromptHire Frontend
+# PromptHire Frontend -
 
 A focused single-page app: type a job title, get three role-specific interview questions for a 30-minute screen. Built as a React 19 + Vite 6 SPA with a strict token-first design system, hooks-discipline rules from the original specification, and a typed client for the [PromptHire backend](../prompthire-backend) that handles the full `ApiResponse[T]` / `ErrorResponse` envelope.
 
